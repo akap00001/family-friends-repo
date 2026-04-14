@@ -1,25 +1,27 @@
-import Image from "next/image";
-import { FaRegStar } from "react-icons/fa";
+import Dog from "./Dog";
 
 const Listview = () => {
   return (
-    <div className="list">
-      <div className="starred">
-        <button>
-          <FaRegStar color="#ffffff" />
-        </button>
-
-        <Image alt="Cat" src="https://placecats.com/neo/300/200" width={160} height={114} className="cats" />
-      </div>
-
-      <div className="info">
-        <p className="bold">Airedale Terrier</p>
-        <p className="light">
-          Yorkshire, <br /> England
-        </p>
-      </div>
+    <div className="Doglist">
+      <FetchList />
     </div>
   );
+};
+
+const FetchList = async () => {
+  "use server";
+  const url = "https://api.thedogapi.com/v1/breeds";
+  const response = await fetch(url, {
+    headers: {
+      "x-api-key": process.env.API_KEY,
+    },
+  });
+
+  const breeds = await response.json();
+
+  return breeds.map((breed) => {
+    return <Dog key={breed.id} DogName={breed.name} origin={breed.origin} image={breed.image.url} />;
+  });
 };
 
 export default Listview;

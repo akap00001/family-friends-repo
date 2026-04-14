@@ -1,31 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
-import { FaRegStar } from "react-icons/fa";
-import { IoIosArrowBack } from "react-icons/io";
+import DogTag from "@/app/components/DogTag";
 
-export default function Single() {
+export default function Single({ image }) {
   return (
     <section>
-      <div className="dog-pic">
-        <div className="back">
-          <Link href="/">
-            <IoIosArrowBack color="#242424" />
-          </Link>
-        </div>
-
-        <button className="star">
-          <FaRegStar color="#ffffff" size={32} />
-        </button>
-
-        <div>
-          <Image alt="Cat" src="https://placecats.com/neo/300/200" width={389} height={410} className="bigcat" />
-        </div>
-
-        <div className="tag">
-          <Image alt="Cat" src="https://placecats.com/neo/300/200" width={32} height={32} className="minicat" />
-          <p>Affenpinscher</p>
-        </div>
-      </div>
+      <DogTag />
 
       <div className="text">
         <h1>Affenpinscher</h1>

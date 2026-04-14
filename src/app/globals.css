@@ -85,24 +85,42 @@ footer {
 
 /* PAGE */
 
-.doglist {
+.homelist {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
   gap: 30px;
 
   padding-top: 10px;
+  text-decoration: none;
 }
 
 /* LISTE-VIEW  */
 
-.starred {
-  position: relative;
+.Dog {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  padding-bottom: 10px;
 }
 
-.list img {
-  /* width: 100%; */
+.Doglist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
   border-radius: 16px;
+}
+
+.Doglist img {
+  width: 160px;
+  height: auto;
+  object-fit: cover;
+  /* object-fit: contain; */
+  border-radius: 16px;
+}
+
+.starred {
+  position: relative;
 }
 
 button {
@@ -121,17 +139,9 @@ button {
   align-items: center;
 }
 
-.list {
-  max-width: 160px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  padding-bottom: 5px;
-  border-radius: 16px;
-}
-
 .bold {
   font-size: 15px;
   font-weight: 800;
-  margin-bottom: 5px;
 }
 
 .light {
@@ -142,15 +152,15 @@ button {
 
 .info {
   padding-left: 10px;
+  max-width: 120px;
 }
 
 /* SINGLE-VIEW */
 
-.bigcat {
+.bigdog {
   border-radius: 32px;
-  /* width: 100%; */
 }
-div:has(.bigcat) div {
+div:has(.bigdog) div {
   display: flex;
   justify-content: center;
 }
@@ -206,7 +216,7 @@ div:has(.bigcat) div {
   margin-top: 0;
 }
 
-.minicat {
+.minidog {
   width: 32px;
   border-radius: 8px;
 }
