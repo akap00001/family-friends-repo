@@ -1,16 +1,19 @@
 import Dog from "./Dog";
+import Link from "next/link";
 
-const Listview = () => {
+const DogList = ({ searchParams }) => {
   return (
     <div className="Doglist">
-      <FetchList />
+      <FetchList searchParams={searchParams} />
     </div>
   );
 };
 
-const FetchList = async () => {
+const FetchList = async ({ searchParams }) => {
   "use server";
-  const url = "https://api.thedogapi.com/v1/breeds";
+  // const { query } = await searchParams;
+  const query = searchParams?.query;
+  const url = query ? `https://api.thedogapi.com/v1/breeds/search?q=${query}` : "https://api.thedogapi.com/v1/breeds";
   const response = await fetch(url, {
     headers: {
       "x-api-key": process.env.API_KEY,
@@ -20,8 +23,14 @@ const FetchList = async () => {
   const breeds = await response.json();
 
   return breeds.map((breed) => {
-    return <Dog key={breed.id} DogName={breed.name} origin={breed.origin} image={breed.image.url} />;
+    // console.log("BREED ID:", breed.id);
+
+    return (
+      <Link key={breed.id} href={`/single/${breed.id}`}>
+        <Dog key={breed.id} id={breed.id} DogName={breed.name} origin={breed.origin} image={breed.image?.url} />
+      </Link>
+    );
   });
 };
 
-export default Listview;
+export default DogList;

@@ -2,13 +2,13 @@ import { HiOutlineSearch } from "react-icons/hi";
 
 const Search = () => {
   return (
-    <div className="search">
-      <div>
+    <form className="search">
+      <button type="submit" className="load">
         <HiOutlineSearch size={23} color="#ffff" />
-      </div>
+      </button>
 
-      <input type="text" className="input" placeholder="search breeds" />
-    </div>
+      <input type="search" name="query" className="input" placeholder="search breeds" />
+    </form>
   );
 };
 
